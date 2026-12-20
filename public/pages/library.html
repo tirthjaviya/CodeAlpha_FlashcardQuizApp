@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library — StudyDeck</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="14" height="14" rx="2.5"></rect>
+              <path d="M7 3h11a2.5 2.5 0 0 1 2.5 2.5V17"></path>
+            </svg>
+          </span>
+          <span>StudyDeck</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/pages/library.html" class="nav-link active">Library</a>
+          <a href="/pages/study.html" class="nav-link">Study</a>
+          <a href="/pages/add-flashcard.html" class="nav-link">Add Card</a>
+          <a href="/pages/settings.html" class="nav-link">Settings</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Flashcard Library</h1>
+          <p class="page-subtitle">Search, filter, edit, and organize your saved flashcards.</p>
+        </div>
+        <div class="header-actions">
+          <a href="/pages/study.html" class="btn btn-secondary">Study Deck</a>
+          <a href="/pages/add-flashcard.html" class="btn btn-primary">Add Flashcard</a>
+        </div>
+      </div>
+
+      <section class="toolbar" aria-label="Search and filter flashcards">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="form-input"
+            placeholder="Search by question or answer..."
+            aria-label="Search flashcards"
+          />
+        </div>
+
+        <select id="categoryFilter" class="form-select filter-select" aria-label="Filter by category">
+          <option value="All">All Categories</option>
+        </select>
+      </section>
+
+      <p class="library-meta" id="libraryCount"></p>
+
+      <div id="libraryLoading" class="loading-state">Loading flashcards...</div>
+      <div id="flashcardGrid" class="flashcard-grid hidden"></div>
+
+      <div id="libraryEmpty" class="empty-state hidden">
+        <div class="empty-state-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="14" height="14" rx="2"></rect>
+            <path d="M7 3h11a2 2 0 0 1 2 2v11"></path>
+          </svg>
+        </div>
+        <h3 id="emptyTitle">Your library is empty</h3>
+        <p id="emptyMessage">Add your first flashcard to start organizing your study material.</p>
+        <div id="emptyActions">
+          <a href="/pages/add-flashcard.html" class="btn btn-primary">Add Flashcard</a>
+        </div>
+      </div>
+    </main>
+
+    <div class="modal-backdrop" id="deleteModal" hidden role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="modal">
+        <h2 class="modal-title" id="deleteModalTitle">Delete flashcard?</h2>
+        <p class="modal-message" id="deleteModalMessage">
+          This flashcard will be permanently removed from your library.
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/library.js"></script>
+  </body>
+</html>

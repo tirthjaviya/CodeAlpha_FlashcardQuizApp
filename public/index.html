@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyDeck — Flashcard Quiz App</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="14" height="14" rx="2.5"></rect>
+              <path d="M7 3h11a2.5 2.5 0 0 1 2.5 2.5V17"></path>
+            </svg>
+          </span>
+          <span>StudyDeck</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link active">Dashboard</a>
+          <a href="/pages/library.html" class="nav-link">Library</a>
+          <a href="/pages/study.html" class="nav-link">Study</a>
+          <a href="/pages/add-flashcard.html" class="nav-link">Add Card</a>
+          <a href="/pages/settings.html" class="nav-link">Settings</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="hero-greeting" id="greetingText">Welcome back</p>
+          <h1 class="hero-title">Ready for your next revision session?</h1>
+          <p class="hero-subtitle">
+            Organize your subjects, review key concepts, and track what still needs practice before exams.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="/pages/study.html" class="btn btn-primary btn-lg" id="startStudyBtn">Start Studying</a>
+          <a href="/pages/add-flashcard.html" class="btn btn-secondary btn-lg">Add Flashcard</a>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Study statistics">
+        <article class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Total Flashcards</span>
+            <span class="stat-icon stat-icon-accent" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="14" height="14" rx="2"></rect>
+                <path d="M7 3h11a2 2 0 0 1 2 2v11"></path>
+              </svg>
+            </span>
+          </div>
+          <span class="stat-value" id="statTotal">0</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Categories</span>
+            <span class="stat-icon stat-icon-neutral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+              </svg>
+            </span>
+          </div>
+          <span class="stat-value" id="statCategories">0</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Cards Learned</span>
+            <span class="stat-icon stat-icon-success" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5"></path>
+              </svg>
+            </span>
+          </div>
+          <span class="stat-value" id="statLearned">0</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Needs Revision</span>
+            <span class="stat-icon stat-icon-warning" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </span>
+          </div>
+          <span class="stat-value" id="statRevision">0</span>
+        </article>
+      </section>
+
+      <section aria-labelledby="recentHeading">
+        <div class="section-header">
+          <h2 class="section-title" id="recentHeading">Recently Added Flashcards</h2>
+          <a href="/pages/library.html" class="section-link">View all</a>
+        </div>
+
+        <div id="recentLoading" class="loading-state">Loading your flashcards...</div>
+        <div id="recentList" class="recent-list hidden"></div>
+
+        <div id="dashboardEmpty" class="empty-state hidden">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="14" height="14" rx="2"></rect>
+              <path d="M7 3h11a2 2 0 0 1 2 2v11"></path>
+            </svg>
+          </div>
+          <h3>No flashcards yet</h3>
+          <p>
+            Create your first flashcard to start building your study deck for upcoming exams.
+          </p>
+          <a href="/pages/add-flashcard.html" class="btn btn-primary">Create Your First Card</a>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>

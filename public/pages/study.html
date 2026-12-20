@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Mode — StudyDeck</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="14" height="14" rx="2.5"></rect>
+              <path d="M7 3h11a2.5 2.5 0 0 1 2.5 2.5V17"></path>
+            </svg>
+          </span>
+          <span>StudyDeck</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/pages/library.html" class="nav-link">Library</a>
+          <a href="/pages/study.html" class="nav-link active">Study</a>
+          <a href="/pages/add-flashcard.html" class="nav-link">Add Card</a>
+          <a href="/pages/settings.html" class="nav-link">Settings</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <div class="study-shell">
+        <div class="study-filter-bar">
+          <div>
+            <h1 class="page-title">Study Mode</h1>
+            <p class="page-subtitle">Test your recall and mark each card honestly.</p>
+          </div>
+          <select id="studyCategorySelect" class="form-select filter-select" aria-label="Filter study deck by category">
+            <option value="All">All Categories</option>
+          </select>
+        </div>
+
+        <div id="studyLoading" class="loading-state">Loading your study deck...</div>
+
+        <div id="studyEmpty" class="empty-state hidden">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="14" height="14" rx="2"></rect>
+              <path d="M7 3h11a2 2 0 0 1 2 2v11"></path>
+            </svg>
+          </div>
+          <h3>No flashcards to study</h3>
+          <p>Add a few flashcards first, or switch to another category to begin studying.</p>
+          <a href="/pages/add-flashcard.html" class="btn btn-primary">Add Flashcard</a>
+        </div>
+
+        <section id="studyWorkspace" class="hidden" aria-label="Active study session">
+          <div class="study-progress-block">
+            <div class="study-progress-meta">
+              <span id="cardCounter">Card 1 of 1</span>
+              <span id="progressPercent">100%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+              <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="study-card-stage">
+            <article class="study-card" id="studyCard">
+              <div>
+                <div class="study-card-header">
+                  <span class="badge badge-category" id="cardCategory">General</span>
+                  <span class="badge badge-unstudied" id="cardStatusBadge">Not Studied</span>
+                </div>
+
+                <span class="study-side-label">Question</span>
+                <p class="study-question-text" id="cardQuestion"></p>
+
+                <div class="study-answer-panel hidden" id="answerPanel">
+                  <span class="study-side-label">Answer</span>
+                  <p class="study-answer-text" id="cardAnswer"></p>
+
+                  <div class="study-explanation-box hidden" id="explanationBox">
+                    <span class="study-explanation-title">Explanation</span>
+                    <span id="cardExplanation"></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="study-actions-primary">
+            <button type="button" class="btn btn-primary btn-lg" id="toggleAnswerBtn">
+              Show Answer
+            </button>
+          </div>
+
+          <div class="study-rating-row hidden" id="ratingRow">
+            <button type="button" class="btn btn-warning btn-lg" id="needsPracticeBtn">
+              Need More Practice
+            </button>
+            <button type="button" class="btn btn-success btn-lg" id="knowThisBtn">
+              I Know This
+            </button>
+          </div>
+
+          <div class="study-nav-row">
+            <button type="button" class="btn btn-secondary" id="prevCardBtn">Previous</button>
+            <button type="button" class="btn btn-secondary" id="nextCardBtn">Next</button>
+          </div>
+        </section>
+
+        <section id="studyComplete" class="card study-complete-card hidden" aria-label="Study session summary">
+          <div class="complete-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5"></path>
+            </svg>
+          </div>
+          <h2 class="page-title">Session Complete</h2>
+          <p class="page-subtitle">
+            You finished reviewing all flashcards in this deck. Your progress has been saved.
+          </p>
+
+          <div class="complete-stats">
+            <div class="complete-stat-box">
+              <span class="complete-stat-value" id="summaryTotal">0</span>
+              <span class="complete-stat-label">Cards Reviewed</span>
+            </div>
+            <div class="complete-stat-box">
+              <span class="complete-stat-value" id="summaryKnown">0</span>
+              <span class="complete-stat-label">Marked Known</span>
+            </div>
+            <div class="complete-stat-box">
+              <span class="complete-stat-value" id="summaryPractice">0</span>
+              <span class="complete-stat-label">Need Practice</span>
+            </div>
+          </div>
+
+          <div class="complete-actions">
+            <button type="button" class="btn btn-primary" id="restartStudyBtn">Study Again</button>
+            <a href="/index.html" class="btn btn-secondary">Back to Dashboard</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/study.js"></script>
+  </body>
+</html>

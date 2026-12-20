@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Flashcard — StudyDeck</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="14" height="14" rx="2.5"></rect>
+              <path d="M7 3h11a2.5 2.5 0 0 1 2.5 2.5V17"></path>
+            </svg>
+          </span>
+          <span>StudyDeck</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/pages/library.html" class="nav-link active">Library</a>
+          <a href="/pages/study.html" class="nav-link">Study</a>
+          <a href="/pages/add-flashcard.html" class="nav-link">Add Card</a>
+          <a href="/pages/settings.html" class="nav-link">Settings</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-container page-container-narrow">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Edit Flashcard</h1>
+          <p class="page-subtitle">Update the question, answer, category, or explanation.</p>
+        </div>
+      </div>
+
+      <div id="editLoading" class="loading-state">Loading flashcard details...</div>
+
+      <div id="editNotFound" class="empty-state hidden">
+        <h3>Flashcard not found</h3>
+        <p>This flashcard could not be loaded. It may have been deleted or the link is invalid.</p>
+        <a href="/pages/library.html" class="btn btn-primary">Return to Library</a>
+      </div>
+
+      <section class="card hidden" id="editCardContainer">
+        <form id="flashcardForm" data-mode="edit" class="form-stack" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="questionInput">Question</label>
+            <textarea id="questionInput" name="question" class="form-textarea" required></textarea>
+            <span class="field-error" id="questionError" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="answerInput">Answer</label>
+            <textarea id="answerInput" name="answer" class="form-textarea" required></textarea>
+            <span class="field-error" id="answerError" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="categoryInput">Category</label>
+            <input type="text" id="categoryInput" name="category" class="form-input" maxlength="60" />
+            <span class="field-hint">Leave blank to file under General.</span>
+            <div class="category-suggestions" id="categorySuggestions"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="explanationInput">
+              Explanation <span class="form-label-optional">(optional)</span>
+            </label>
+            <textarea id="explanationInput" name="explanation" class="form-textarea"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <a href="/pages/library.html" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary" id="submitCardBtn">Save Changes</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/flashcard-form.js"></script>
+  </body>
+</html>
